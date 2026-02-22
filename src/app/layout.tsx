@@ -15,10 +15,16 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "TrueVela | Digital Marketing Agency",
+  title: "Truevela | Digital Marketing Agency",
   description:
-    "TrueVela is a results-driven digital marketing agency helping brands grow through strategy, creativity, and cutting-edge technology.",
-  keywords: ["digital marketing", "SEO", "branding", "social media", "TrueVela"],
+    "Truevela is a results-driven digital marketing agency helping brands grow through strategy, creativity, and cutting-edge technology.",
+  keywords: [
+    "digital marketing",
+    "SEO",
+    "branding",
+    "social media",
+    "Truevela",
+  ],
 };
 
 export default function RootLayout({

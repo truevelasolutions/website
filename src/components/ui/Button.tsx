@@ -20,11 +20,11 @@ type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 const variantStyles: Record<Variant, string> = {
   primary:
-    "bg-lime text-dark hover:bg-lime-dark font-semibold",
+    "bg-foreground text-cream hover:bg-gray-800 font-semibold",
   secondary:
-    "border border-dark-border text-foreground hover:border-gray-400 hover:text-white",
+    "border border-gray-300 text-foreground hover:border-foreground",
   ghost:
-    "text-gray-400 hover:text-foreground",
+    "text-gray-500 hover:text-foreground",
 };
 
 const sizeStyles: Record<Size, string> = {

@@ -100,28 +100,28 @@ export const testimonials = [
     name: "Sarah Mitchell",
     role: "CEO, TechFlow",
     quote:
-      "TrueVela transformed our digital presence completely. Our organic traffic increased by 340% in just six months. Their team is incredibly strategic and results-driven.",
+      "Truevela transformed our digital presence completely. Our organic traffic increased by 340% in just six months. Their team is incredibly strategic and results-driven.",
     avatar: "SM",
   },
   {
     name: "James Rodriguez",
     role: "Marketing Director, Elevate",
     quote:
-      "Working with TrueVela has been a game-changer. Their data-driven approach to social media helped us build a community of over 100K engaged followers.",
+      "Working with Truevela has been a game-changer. Their data-driven approach to social media helped us build a community of over 100K engaged followers.",
     avatar: "JR",
   },
   {
     name: "Emily Chen",
     role: "Founder, GreenLeaf",
     quote:
-      "The ROI we've seen from TrueVela's campaigns is extraordinary. They don't just deliver results, they deliver insights that keep us ahead of the competition.",
+      "The ROI we've seen from Truevela's campaigns is extraordinary. They don't just deliver results, they deliver insights that keep us ahead of the competition.",
     avatar: "EC",
   },
   {
     name: "Michael Torres",
     role: "COO, NexGen Solutions",
     quote:
-      "TrueVela's strategic approach to content marketing has positioned us as thought leaders in our industry. Their team truly understands our vision.",
+      "Truevela's strategic approach to content marketing has positioned us as thought leaders in our industry. Their team truly understands our vision.",
     avatar: "MT",
   },
 ];

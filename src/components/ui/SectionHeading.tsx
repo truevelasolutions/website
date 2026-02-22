@@ -16,7 +16,7 @@ export default function SectionHeading({
   return (
     <div className={`mb-12 max-w-2xl md:mb-16 ${alignment}`}>
       {badge && (
-        <span className="mb-4 inline-block rounded-full border border-dark-border bg-dark-card px-4 py-1.5 text-xs font-medium tracking-wider text-lime uppercase">
+        <span className="mb-4 inline-block rounded-full border border-gray-300 bg-white px-4 py-1.5 text-xs font-medium tracking-wider text-gray-600 uppercase">
           {badge}
         </span>
       )}
@@ -24,7 +24,7 @@ export default function SectionHeading({
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base leading-relaxed text-gray-400 md:text-lg">
+        <p className="mt-4 text-base leading-relaxed text-gray-500 md:text-lg">
           {description}
         </p>
       )}

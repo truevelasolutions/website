@@ -1,53 +1,62 @@
 import Image from "next/image";
-import { footerLinks } from "@/lib/data";
-import { Github, Twitter, Linkedin, Instagram } from "lucide-react";
 
-const socials = [
-  { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Github, href: "#", label: "GitHub" },
+const links = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Case Study", href: "#projects" },
+  { label: "Careers", href: "#" },
+];
+
+const support = [
+  { label: "FAQ", href: "#faq" },
+  { label: "Privacy Policy", href: "#" },
+  { label: "Terms of Service", href: "#" },
+  { label: "Blog", href: "#blog" },
+];
+
+const social = [
+  { label: "Instagram", href: "#" },
+  { label: "Twitter", href: "#" },
+  { label: "Facebook", href: "#" },
+  { label: "Linkedin", href: "#" },
+  { label: "Youtube", href: "#" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-dark-border bg-dark-card">
-      <div className="mx-auto max-w-7xl px-4 py-16 md:px-8">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
-          {/* Brand column */}
-          <div className="lg:col-span-2">
+    <footer className="px-4 pt-20 md:px-8 md:pt-28">
+      <div className="mx-auto max-w-7xl">
+        {/* Top grid */}
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+          {/* Brand */}
+          <div>
             <Image
-              src="/images/TRUEVELA_logo-Green.png"
-              alt="TrueVela"
+              src="/images/Black_TRUEVELA_logo-01.jpg.jpeg"
+              alt="Truevela"
               width={140}
               height={36}
               className="h-8 w-auto"
             />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-gray-500">
-              TrueVela is a results-driven digital marketing agency that
-              transforms brands through strategy, creativity, and data.
+            <p className="mt-4 max-w-[240px] text-sm leading-relaxed text-gray-500">
+              Optimize your success with our ROI-driven digital marketing
+              agency.
             </p>
-            <div className="mt-6 flex gap-3">
-              {socials.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  aria-label={s.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-dark-border text-gray-500 transition-all hover:border-gray-600 hover:text-foreground"
-                >
-                  <s.icon size={18} />
-                </a>
-              ))}
-            </div>
+            <a
+              href="mailto:hi@truevela.com"
+              className="mt-5 inline-block rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-gray-800"
+            >
+              hi@truevela.com
+            </a>
           </div>
 
-          {/* Link columns */}
+          {/* Links */}
           <div>
-            <h4 className="mb-4 font-heading text-sm font-semibold text-foreground">
-              Services
+            <h4 className="mb-5 font-heading text-lg font-semibold text-foreground">
+              Links
             </h4>
             <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
+              {links.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
@@ -60,12 +69,13 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Support */}
           <div>
-            <h4 className="mb-4 font-heading text-sm font-semibold text-foreground">
-              Company
+            <h4 className="mb-5 font-heading text-lg font-semibold text-foreground">
+              Support
             </h4>
             <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
+              {support.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
@@ -78,12 +88,13 @@ export default function Footer() {
             </ul>
           </div>
 
+          {/* Social Media */}
           <div>
-            <h4 className="mb-4 font-heading text-sm font-semibold text-foreground">
-              Resources
+            <h4 className="mb-5 font-heading text-lg font-semibold text-foreground">
+              Social Media
             </h4>
             <ul className="space-y-3">
-              {footerLinks.resources.map((link) => (
+              {social.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
@@ -97,19 +108,19 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-dark-border pt-8 sm:flex-row">
-          <p className="text-xs text-gray-600">
-            &copy; {new Date().getFullYear()} TrueVela. All rights reserved.
+        {/* Large text */}
+        <div className="mt-16 overflow-hidden md:mt-24">
+          <p className="font-heading py-6 text-6xl font-bold leading-none text-foreground sm:text-7xl md:text-8xl lg:text-[9rem]">
+            Truevela Solutions
           </p>
-          <div className="flex gap-6 text-xs text-gray-600">
-            <a href="#" className="transition-colors hover:text-gray-400">
-              Privacy Policy
-            </a>
-            <a href="#" className="transition-colors hover:text-gray-400">
-              Terms of Service
-            </a>
-          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="mt-8 border-t border-gray-300/60 py-6">
+          <p className="text-sm text-gray-500">
+            Copyright: &copy; {new Date().getFullYear()} TRUEVELA. All Rights
+            Reserved.
+          </p>
         </div>
       </div>
     </footer>

@@ -1,10 +1,12 @@
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
-import Services from "@/components/sections/Services";
 import About from "@/components/sections/About";
+import Projects from "@/components/sections/Projects";
+import Services from "@/components/sections/Services";
 import Features from "@/components/sections/Features";
-import Brands from "@/components/sections/Brands";
 import Testimonials from "@/components/sections/Testimonials";
+import FAQ from "@/components/sections/FAQ";
+import Blog from "@/components/sections/Blog";
 import CTA from "@/components/sections/CTA";
 import Footer from "@/components/layout/Footer";
 
@@ -14,11 +16,13 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Brands />
-        <Services />
         <About />
+        <Projects />
+        <Services />
         <Features />
         <Testimonials />
+        <FAQ />
+        <Blog />
         <CTA />
       </main>
       <Footer />
