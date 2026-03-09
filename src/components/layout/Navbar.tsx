@@ -75,7 +75,7 @@ export default function Navbar() {
             className="relative z-50 p-2 text-foreground lg:hidden"
             aria-label="Toggle menu"
           >
-            {isOpen ? <X size={22} /> : <Menu size={22} />}
+            <Menu size={22} />
           </button>
         </div>
       </nav>
@@ -87,9 +87,22 @@ export default function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.3, exit: { duration: 0.4, delay: 0.15 } }}
             className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-cream/98 backdrop-blur-xl lg:hidden"
           >
+            {/* Close button */}
+            <motion.button
+              onClick={() => setIsOpen(false)}
+              initial={{ opacity: 0, scale: 0.5, rotate: -90 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              exit={{ opacity: 0, scale: 0.5, rotate: 90 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
+              className="absolute right-6 top-7 flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 text-foreground transition-colors hover:bg-foreground hover:text-cream"
+              aria-label="Close menu"
+            >
+              <X size={18} />
+            </motion.button>
+
             <div className="flex flex-col items-center gap-6">
               {navLinks.map((link, i) => (
                 <motion.a
@@ -98,7 +111,12 @@ export default function Navbar() {
                   onClick={() => setIsOpen(false)}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.06 }}
+                  exit={{ opacity: 0, y: -15 }}
+                  transition={{
+                    duration: 0.25,
+                    delay: i * 0.06,
+                    exit: { duration: 0.2, delay: (navLinks.length - i) * 0.04 },
+                  }}
                   className="font-heading text-2xl font-semibold uppercase text-foreground transition-colors hover:text-gray-500"
                 >
                   {link.label}
@@ -109,7 +127,12 @@ export default function Navbar() {
                 onClick={() => setIsOpen(false)}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: navLinks.length * 0.06 }}
+                exit={{ opacity: 0, y: -15 }}
+                transition={{
+                  duration: 0.25,
+                  delay: navLinks.length * 0.06,
+                  exit: { duration: 0.2 },
+                }}
                 className="mt-4 inline-flex items-center gap-2 rounded-full bg-foreground px-8 py-4 text-base font-semibold text-cream"
               >
                 Get Started
