@@ -27,8 +27,8 @@ export default function Footer() {
   return (
     <footer className="px-4 pt-20 md:px-8 md:pt-28">
       <div className="mx-auto max-w-7xl">
-        {/* Top grid */}
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+        {/* Top section */}
+        <div className="space-y-10 lg:grid lg:grid-cols-4 lg:gap-12 lg:space-y-0">
           {/* Brand */}
           <div>
             <Image
@@ -50,42 +50,45 @@ export default function Footer() {
             </a>
           </div>
 
-          {/* Links */}
-          <div>
-            <h4 className="mb-5 font-heading text-lg font-semibold text-foreground">
-              Links
-            </h4>
-            <ul className="space-y-3">
-              {links.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-gray-500 transition-colors hover:text-foreground"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Links & Support — side by side on mobile, separate cols on lg */}
+          <div className="grid grid-cols-2 gap-8 lg:contents">
+            {/* Links */}
+            <div>
+              <h4 className="mb-5 font-heading text-lg font-semibold text-foreground">
+                Links
+              </h4>
+              <ul className="space-y-3">
+                {links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      className="text-sm text-gray-500 transition-colors hover:text-foreground"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* Support */}
-          <div>
-            <h4 className="mb-5 font-heading text-lg font-semibold text-foreground">
-              Support
-            </h4>
-            <ul className="space-y-3">
-              {support.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-gray-500 transition-colors hover:text-foreground"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            {/* Support */}
+            <div>
+              <h4 className="mb-5 font-heading text-lg font-semibold text-foreground">
+                Support
+              </h4>
+              <ul className="space-y-3">
+                {support.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      className="text-sm text-gray-500 transition-colors hover:text-foreground"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Social Media */}
@@ -110,14 +113,14 @@ export default function Footer() {
 
         {/* Large text */}
         <div className="mt-16 overflow-hidden md:mt-24">
-          <p className="font-heading py-6 text-6xl font-bold leading-none text-foreground sm:text-7xl md:text-8xl lg:text-[9rem]">
+          <p className="font-heading py-6 text-center text-6xl font-bold leading-none text-foreground sm:text-7xl md:text-8xl lg:text-[9rem]">
             Truevela Solutions
           </p>
         </div>
 
         {/* Bottom bar */}
         <div className="mt-8 border-t border-gray-300/60 py-6">
-          <p className="text-sm text-gray-500">
+          <p className="text-center text-sm text-gray-500">
             Copyright: &copy; {new Date().getFullYear()} TRUEVELA. All Rights
             Reserved.
           </p>

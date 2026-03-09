@@ -126,63 +126,27 @@ export default function Blog() {
             </div>
           </AnimatedWrapper>
 
-          {/* Right - Blog carousel */}
+          {/* Right - Blog cards */}
           <div className="relative min-w-0 flex-1">
-            {/* Navigation arrows */}
-            <button
-              onClick={goLeft}
-              disabled={!canGoLeft}
-              className={`absolute -left-5 top-1/2 z-10 hidden -translate-y-1/2 lg:flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 ${
-                canGoLeft
-                  ? "border-gray-300 bg-white text-foreground hover:bg-foreground hover:text-cream"
-                  : "border-gray-200 text-gray-300 cursor-not-allowed"
-              }`}
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              onClick={goRight}
-              disabled={!canGoRight}
-              className={`absolute -right-5 top-1/2 z-10 hidden -translate-y-1/2 lg:flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 ${
-                canGoRight
-                  ? "border-gray-300 bg-white text-foreground hover:bg-foreground hover:text-cream"
-                  : "border-gray-200 text-gray-300 cursor-not-allowed"
-              }`}
-            >
-              <ChevronRight size={18} />
-            </button>
-
-            {/* Sliding track */}
-            <div className="overflow-hidden">
-              <motion.div
-                className="flex"
-                animate={{
-                  x: `calc(-${currentIndex} * (100% / ${VISIBLE} + ${GAP}px * ${VISIBLE - 1} / ${VISIBLE}))`,
-                }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                style={{ gap: GAP }}
-              >
-                {blogs.map((blog) => (
-                  <div
-                    key={blog.title}
-                    className="shrink-0"
-                    style={{ width: `calc((100% - ${GAP * (VISIBLE - 1)}px) / ${VISIBLE})` }}
-                  >
-                    <BlogCard blog={blog} />
-                  </div>
-                ))}
-              </motion.div>
+            {/* Mobile: stacked layout */}
+            <div className="flex flex-col gap-4 lg:hidden">
+              {blogs.map((blog) => (
+                <div key={blog.title}>
+                  <BlogCard blog={blog} />
+                </div>
+              ))}
             </div>
 
-            {/* Mobile navigation */}
-            <div className="mt-6 flex items-center justify-center gap-3 lg:hidden">
+            {/* Desktop: carousel */}
+            <div className="hidden lg:block">
+              {/* Navigation arrows */}
               <button
                 onClick={goLeft}
                 disabled={!canGoLeft}
-                className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all ${
+                className={`absolute -left-5 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 ${
                   canGoLeft
-                    ? "border-gray-300 text-foreground"
-                    : "border-gray-200 text-gray-300"
+                    ? "border-gray-300 bg-white text-foreground hover:bg-foreground hover:text-cream"
+                    : "border-gray-200 text-gray-300 cursor-not-allowed"
                 }`}
               >
                 <ChevronLeft size={18} />
@@ -190,14 +154,36 @@ export default function Blog() {
               <button
                 onClick={goRight}
                 disabled={!canGoRight}
-                className={`flex h-10 w-10 items-center justify-center rounded-full border transition-all ${
+                className={`absolute -right-5 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 ${
                   canGoRight
-                    ? "border-gray-300 text-foreground"
-                    : "border-gray-200 text-gray-300"
+                    ? "border-gray-300 bg-white text-foreground hover:bg-foreground hover:text-cream"
+                    : "border-gray-200 text-gray-300 cursor-not-allowed"
                 }`}
               >
                 <ChevronRight size={18} />
               </button>
+
+              {/* Sliding track */}
+              <div className="overflow-hidden">
+                <motion.div
+                  className="flex"
+                  animate={{
+                    x: `calc(-${currentIndex} * (100% / ${VISIBLE} + ${GAP}px * ${VISIBLE - 1} / ${VISIBLE}))`,
+                  }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  style={{ gap: GAP }}
+                >
+                  {blogs.map((blog) => (
+                    <div
+                      key={blog.title}
+                      className="shrink-0"
+                      style={{ width: `calc((100% - ${GAP * (VISIBLE - 1)}px) / ${VISIBLE})` }}
+                    >
+                      <BlogCard blog={blog} />
+                    </div>
+                  ))}
+                </motion.div>
+              </div>
             </div>
           </div>
         </div>
